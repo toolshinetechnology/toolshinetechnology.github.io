@@ -22,9 +22,26 @@ document.addEventListener('DOMContentLoaded', function () {
       link.addEventListener('click', function () {
         navToggle.classList.remove('active');
         mainNav.classList.remove('open');
+        mainNav.querySelectorAll('.has-dropdown.open').forEach(function (li) {
+          li.classList.remove('open');
+        });
       });
     });
   }
+
+  /* Dropdown nav item (e.g. Products) — tap caret to expand on mobile, hover on desktop */
+  document.querySelectorAll('.has-dropdown > a .caret').forEach(function (caret) {
+    caret.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var parent = caret.closest('.has-dropdown');
+      var wasOpen = parent.classList.contains('open');
+      document.querySelectorAll('.has-dropdown.open').forEach(function (li) {
+        li.classList.remove('open');
+      });
+      if (!wasOpen) parent.classList.add('open');
+    });
+  });
 
   /* Footer year */
   var yearEl = document.getElementById('year');
