@@ -344,6 +344,11 @@ p{margin:0 0 1em;color:var(--gray-700);}
 .mono-7{background:linear-gradient(140deg,#0369a1,#075985);}
 .mono-8{background:linear-gradient(140deg,#be123c,#9f1239);}
 
+.logo-chip .mark{height:44px;display:flex;align-items:center;justify-content:center;}
+.logo-chip .mark img{max-height:44px;max-width:160px;object-fit:contain;}
+.logo-chip .mark.on-dark{background:var(--navy);border-radius:8px;padding:8px 16px;height:auto;}
+.logo-chip .mark.on-dark img{max-height:26px;}
+
 /* ---------- Why choose / strengths grid ---------- */
 .why-grid{grid-template-columns:repeat(2,1fr);}
 
