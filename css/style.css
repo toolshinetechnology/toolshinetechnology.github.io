@@ -323,8 +323,8 @@ p{margin:0 0 1em;color:var(--gray-700);}
 .logo-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
 .logo-chip{
   background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius-sm);
-  padding:24px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:12px;min-height:130px;transition:.2s;
+  padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;min-height:96px;transition:.2s;
 }
 .logo-chip:hover{border-color:var(--orange);box-shadow:var(--shadow-sm);transform:translateY(-2px);}
 .logo-chip .name{font-family:var(--font-heading);font-weight:700;color:var(--navy-800);font-size:.92rem;line-height:1.2;}
