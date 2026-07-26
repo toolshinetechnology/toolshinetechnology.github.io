@@ -397,6 +397,12 @@ p{margin:0 0 1em;color:var(--gray-700);}
   padding:16px 20px;border-radius:var(--radius-sm);font-weight:600;margin-bottom:20px;font-size:.92rem;
 }
 .form-success.show{display:block;}
+.form-error{
+  display:none;background:#fdecec;border:1px solid #f3b9b9;color:#a32020;
+  padding:16px 20px;border-radius:var(--radius-sm);font-weight:600;margin-bottom:20px;font-size:.92rem;
+}
+.form-error.show{display:block;}
+.btn[disabled]{opacity:.65;cursor:not-allowed;transform:none !important;}
 
 /* ---------- Footer ---------- */
 .site-footer{background:var(--navy);color:#c9d7e6;padding-top:72px;}

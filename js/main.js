@@ -96,17 +96,57 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  /* Contact form (static — no backend yet) */
+  /* Contact form — submits to Web3Forms so enquiries land in the ToolShine inbox */
   var form = document.getElementById('contact-form');
   if (form) {
+    var submitBtn = document.getElementById('contact-submit');
+    var successEl = document.getElementById('form-success');
+    var errorEl = document.getElementById('form-error');
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var success = document.getElementById('form-success');
-      if (success) {
-        success.classList.add('show');
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (successEl) successEl.classList.remove('show');
+      if (errorEl) errorEl.classList.remove('show');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.dataset.originalText = submitBtn.dataset.originalText || submitBtn.textContent;
+        submitBtn.textContent = 'Sending...';
       }
-      form.reset();
+
+      var formData = new FormData(form);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData
+      })
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+          if (data.success) {
+            if (successEl) {
+              successEl.classList.add('show');
+              successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            form.reset();
+          } else {
+            if (errorEl) {
+              errorEl.classList.add('show');
+              errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }
+        })
+        .catch(function () {
+          if (errorEl) {
+            errorEl.classList.add('show');
+            errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = submitBtn.dataset.originalText;
+          }
+        });
     });
   }
 
